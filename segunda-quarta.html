@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Judô Samuraikan — Segunda e Quarta</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/logo-samuraikan.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css?v=20261220-turmas" rel="stylesheet">
+</head>
+<body class="sam-app-body" data-turma="Seg/Qua" data-rotulo="Segunda e Quarta">
+
+  <header class="sam-app-header sticky-top">
+    <div class="container-fluid px-3 d-flex align-items-center justify-content-between h-100">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="index.html" class="btn btn-link text-white p-1 text-decoration-none" aria-label="Voltar ao início">←</a>
+        <img src="assets/logo-samuraikan.png" alt="Judô Samuraikan" class="app-header-logo" onerror="this.style.display='none'">
+        <div class="text-truncate">
+          <div class="app-header-title text-truncate">Segunda e Quarta</div>
+          <div class="app-header-sub text-truncate">Turma • Judô Samuraikan</div>
+        </div>
+      </div>
+      <span class="badge rounded-pill sam-pill-live">SEG/QUA</span>
+    </div>
+  </header>
+
+  <main class="sam-app-main">
+    <section class="container px-3 py-3">
+      <div class="app-filter-bar mb-3">
+        <label for="filtro-faixa" class="form-label small fw-semibold mb-1">Filtrar por graduação</label>
+        <select id="filtro-faixa" class="form-select app-select">
+          <option value="">Todas as faixas</option>
+          <option value="Branca">Branca</option>
+          <option value="Bordô">Bordô</option>
+          <option value="Branca Ponta Cinza">Branca Ponta Cinza</option>
+          <option value="Cinza">Cinza</option>
+          <option value="Cinza Ponta Azul">Cinza Ponta Azul</option>
+          <option value="Azul">Azul</option>
+          <option value="Azul Ponta Amarela">Azul Ponta Amarela</option>
+          <option value="Amarela">Amarela</option>
+          <option value="Amarela Ponta Laranja">Amarela Ponta Laranja</option>
+          <option value="Laranja">Laranja</option>
+          <option value="Verde">Verde</option>
+          <option value="Roxa">Roxa</option>
+          <option value="Marrom">Marrom</option>
+          <option value="Preta">Preta</option>
+        </select>
+      </div>
+
+      <div id="loading-lista" class="text-center py-5 d-none">
+        <div class="spinner-border text-danger" role="status">
+          <span class="visually-hidden">Carregando...</span>
+        </div>
+      </div>
+
+      <div id="lista-alunos" class="row g-3"></div>
+    </section>
+  </main>
+
+  <nav class="sam-bottom-nav fixed-bottom" aria-label="Navegação do aplicativo">
+    <a href="index.html" class="nav-app-btn text-decoration-none">
+      <span>🏠</span>
+      <small>Início</small>
+    </a>
+    <a href="segunda-quarta.html" class="nav-app-btn active text-decoration-none">
+      <span>🥋</span>
+      <small>Seg/Qua</small>
+    </a>
+    <a href="terca-quinta.html" class="nav-app-btn text-decoration-none">
+      <span>🥋</span>
+      <small>Ter/Qui</small>
+    </a>
+  </nav>
+
+  <!-- MODAL / BOTTOM SHEET: CÓDIGO E BOLETIM -->
+  <div class="modal fade modal-bottom-sheet" id="modalAluno" tabindex="-1" aria-labelledby="modal-nome" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header sam-modal-header text-white">
+          <h5 class="modal-title fs-6 fw-bold" id="modal-nome">Aluno(a)</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="etapa-codigo">
+            <p class="text-body-secondary small mb-3">
+              Digite o código de acesso fornecido pelo sensei para abrir o boletim completo.
+            </p>
+            <form id="form-codigo" class="d-grid gap-2">
+              <input type="text" id="input-codigo" class="form-control form-control-lg text-uppercase text-center fw-bold" placeholder="Ex: SAM-101" autocomplete="off" required>
+              <button type="submit" id="btn-validar" class="btn btn-sam-bordo btn-lg">Consultar boletim</button>
+            </form>
+            <div id="erro-codigo" class="text-danger small mt-2 text-center d-none"></div>
+          </div>
+
+          <div id="etapa-boletim" class="d-none">
+            <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-3 bg-body-tertiary">
+              <img id="det-foto" src="assets/logo-samuraikan.png" alt="" class="foto-aluno-lg" onerror="this.style.display='none'">
+              <div>
+                <div class="fw-bold fs-6" id="det-nome"></div>
+                <span class="badge faixa-badge mt-1" id="det-faixa"></span>
+              </div>
+            </div>
+
+            <div class="list-group list-group-flush border rounded-3 mb-3">
+              <div class="list-group-item d-flex justify-content-between gap-2">
+                <span class="text-body-secondary small">Próximo exame</span>
+                <strong class="small text-end" id="det-proxima"></strong>
+              </div>
+              <div class="list-group-item d-flex justify-content-between gap-2">
+                <span class="text-body-secondary small">Desempenho</span>
+                <strong class="small text-end" id="det-desempenho"></strong>
+              </div>
+              <div class="list-group-item d-flex justify-content-between gap-2">
+                <span class="text-body-secondary small">Comportamento</span>
+                <strong class="small text-end" id="det-comportamento"></strong>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-3 bg-body-tertiary border-start border-4 border-danger">
+              <div class="fw-semibold small mb-1">Observação do sensei</div>
+              <p class="mb-0 small" id="det-obs"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js?v=20261220-turmas"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+:root {
+  --sam-preto: #111111;
+  --sam-bordo: #b32624;
+  --sam-bordo-escuro: #8b1c1a;
+  --sam-cinza-fundo: #f4f4f5;
+  --sam-borda: #e2e4e8;
+}
+
+body.sam-body {
+  background-color: var(--sam-cinza-fundo);
+  color: var(--sam-preto);
+}
+
+.logo-samuraikan {
+  max-height: 155px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-mini {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sam-subtitulo {
+  color: var(--sam-bordo);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.btn-sam-primary {
+  background-color: var(--sam-preto);
+  border-color: var(--sam-preto);
+  color: #fff;
+}
+
+.btn-sam-primary:hover,
+.btn-sam-primary:focus {
+  background-color: #2b2b2b;
+  border-color: #2b2b2b;
+  color: #fff;
+}
+
+.btn-sam-bordo {
+  background-color: var(--sam-bordo);
+  border-color: var(--sam-bordo);
+  color: #fff;
+}
+
+.btn-sam-bordo:hover,
+.btn-sam-bordo:focus {
+  background-color: var(--sam-bordo-escuro);
+  border-color: var(--sam-bordo-escuro);
+  color: #fff;
+}
+
+.sam-card {
+  border: 1px solid var(--sam-borda);
+  border-top: 4px solid var(--sam-preto);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sam-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1.25rem rgba(17, 17, 17, 0.08) !important;
+  border-top-color: var(--sam-bordo);
+}
+
+.foto-aluno {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--sam-preto);
+}
+
+.foto-aluno-lg {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--sam-bordo);
+}
+
+/* Cores das 14 graduações (Judô Samuraikan) */
+.faixa-branca { background: #f8f9fa; color: #111; border: 1px solid #adb5bd; }
+.faixa-bordo { background: #b32624; color: #fff; }
+.faixa-branca-ponta-cinza { background: linear-gradient(90deg, #6c757d 18%, #f8f9fa 18%, #f8f9fa 82%, #6c757d 82%); color: #111; border: 1px solid #adb5bd; }
+.faixa-cinza { background: #6c757d; color: #fff; }
+.faixa-cinza-ponta-azul { background: linear-gradient(90deg, #0d6efd 18%, #6c757d 18%, #6c757d 82%, #0d6efd 82%); color: #fff; }
+.faixa-azul { background: #0d6efd; color: #fff; }
+.faixa-azul-ponta-amarela { background: linear-gradient(90deg, #ffc107 18%, #0d6efd 18%, #0d6efd 82%, #ffc107 82%); color: #111; }
+.faixa-amarela { background: #ffc107; color: #111; }
+.faixa-amarela-ponta-laranja { background: linear-gradient(90deg, #fd7e14 18%, #ffc107 18%, #ffc107 82%, #fd7e14 82%); color: #111; }
+.faixa-laranja { background: #fd7e14; color: #fff; }
+.faixa-verde { background: #198754; color: #fff; }
+.faixa-roxa { background: #6f42c1; color: #fff; }
+.faixa-marrom { background: #5c3a21; color: #fff; }
+.faixa-preta { background: #111; color: #fff; border: 1px solid #b32624; }

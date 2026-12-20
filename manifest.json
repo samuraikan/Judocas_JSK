@@ -1,0 +1,15 @@
+{
+  "name": "Judô Samuraikan",
+  "short_name": "Samuraikan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eceef1",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "assets/logo-samuraikan.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
